@@ -12,7 +12,7 @@ still to be confirmed.
 
 Ten sessions covering the revision of algebra, calculus and financial mathematics, then probability and
 statistics. Each session is half slides, half laboratory: the deck sets the question and the technique,
-the Colab notebook shows it move, paper drills make it stick. One running case throughout: Arno Bikes,
+the charts on the slides move when you drag them, paper drills make it stick. One running case throughout: Arno Bikes,
 an e-bike assembler in Florence.
 
 The decks carry their own drawing board (`_extensions/ese-board/`): press `C` to write over a slide,
@@ -22,16 +22,14 @@ The decks carry their own drawing board (`_extensions/ese-board/`): press `C` to
 
 ```
 index.qmd               home page: schedule, assessment scheme, readings
-setup.qmd               "How to work": what to bring, homework, notebooks, exam-style writing
+setup.qmd               "How to work": what to bring, homework, the slides, exam-style writing
 _quarto.yml             site config; every rendered file is listed explicitly
 styles.scss, _fonts.html, images/   ESE brand (red #AF1F25, gold #CDBA80, Source Sans 3)
 week-01/ … week-05/     one folder per session (week-06/ is Vincenzo's first, Thu 5 Nov in person; week-07/ Mon 9 Nov online; weeks 8–10 to follow, online)
   notes.md              tutor's plan (not rendered)
   drills.md             in-class exercises in exam format, worked solutions folded at the bottom
   homework.md           drill set + memo to the Board, corrected together at the next session
-  session.ipynb         Colab notebook: projector demos (plotly sliders), then every drill solved in Python
-                        with an assert on the published answer; linked as "code ↗", optional, not examined
-  build_notebook.py     regenerates session.ipynb
+  check_drills.py       every drill solved in Python with an assert on the published answer (not rendered)
   diagnostic.md         (week 1) 20-minute anonymous placement test with key (not rendered)
   slides/               (week 1) beamer deck (metropolis) and its PDF, the printable version
   revision.md           (week 4) revision set on weeks 1–4, for the reading week
@@ -61,8 +59,9 @@ Thursday 10:00–13:00 lesson → by Friday: deck, drill solutions and homework 
 
 ## Building
 
-- Site: `make preview` while editing; `make build` renders to `_site/`; `make deploy` renders locally and publishes `_site/` into the `2026-27/` folder of the `gh-pages` branch (set by `AY` in the Makefile). There is no CI. Execution is off, so notebooks are shown with the outputs they were saved with.
-- Notebooks: `python3 week-NN/build_notebook.py` (needs `nbformat`), then `jupyter nbconvert --to notebook --execute --inplace week-NN/session.ipynb`. The final cells re-check every drill's published answer.
+- Site: `make preview` while editing; `make build` renders to `_site/`; `make deploy` renders locally and publishes `_site/` into the `2026-27/` folder of the `gh-pages` branch (set by `AY` in the Makefile). There is no CI.
+- Drill checks: `uv run --no-project --with sympy --with scipy --with numpy --with pandas --with plotly --with matplotlib python week-NN/check_drills.py` re-checks every drill's published answer.
+- Widgets: `lectures/widgets/kit.js` plus one `wNN.js` per week; the decks load them in their front matter. Rules in `CLAUDE.md`.
 - Clips: `bash anim/render.sh [weekNN]` (manim and ffmpeg; set `MANIM=` to point at your manim) renders at 720p30. Copy the mp4 and the frame into `lectures/media/`, the frame as `<clip>_poster.png`.
 - Figures: `python3 lectures/figs.py`, and each `figs_wNN_*.py`, writes its SVGs into `lectures/img/`.
 - Week-1 PDF: `cd week-01/slides && latexmk -pdf week01.tex` (TeX Live with beamer, metropolis, pgfplots).

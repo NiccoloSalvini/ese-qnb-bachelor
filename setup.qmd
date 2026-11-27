@@ -1,9 +1,9 @@
 ---
 title: "How to work"
-subtitle: "Weeks 1–5: what to bring, how homework is handed in, how to use the notebooks."
+subtitle: "Weeks 1–5: what to bring, how homework works, how to use the slides."
 ---
 
-Nothing is installed on your laptop. The exam is on paper with a non-programmable calculator, so that is where the practice happens. Code is an optional companion, described below.
+Nothing is installed on your laptop. The exam is on paper with a non-programmable calculator, so that is where the practice happens.
 
 ## Bring to every session
 
@@ -20,9 +20,9 @@ Set every Thursday, **corrected together in class the following Thursday**. Two 
 
 Homework is formative and not graded. The first 15–20 minutes of each session are spent going through it at the board: you walk us through your working and we correct it together. Bring what you tried even where you got stuck — that is the part worth correcting. Homework 5, the last of weeks 1–5, has no session after it and is sent by email instead. There is no upload and no deadline to miss — the two formal assessments are the ones that go through Turnitin.
 
-## The notebooks
+## The slides
 
-Each session has a Colab notebook, driven by the tutor from the projector in class: sliders that move a parameter, the picture behind each formula, and at the end **every drill of the week solved in Python**, one cell per drill. It is not examined. Do the drill on paper first, then run the cell and compare. You can open it yourself from the *Colab ↗* link on the schedule with any Google account; nothing to install, nothing to submit.
+The deck of each session is online the day after, linked from the schedule. Its charts are live: drag a number (the dotted ones) or drag across a chart, and everything that depends on it is recomputed — the crossing, the roots, the slope, the NPV. Do the drill on paper first, then use the slide to see the picture behind your answer.
 
 ## Drills and solutions
 

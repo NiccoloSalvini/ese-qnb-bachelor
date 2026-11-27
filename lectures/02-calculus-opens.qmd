@@ -3,6 +3,10 @@ title: "The tool that finds the top of any hill"
 subtitle: "Week 2 · A.Y. 2026–2027"
 author: "Niccolò Salvini, PhD"
 institute: "Quantitative Business Methods · Bachelor · European School of Economics, Florence"
+include-after-body:
+  - text: |
+      <script src="widgets/kit.js"></script>
+      <script src="widgets/w02.js"></script>
 ---
 
 ## Homework 1, at the board {.paper background-color="#eceff0"}
@@ -299,11 +303,11 @@ $$AC(q) = \frac{60{,}000 + 400q}{q} \;=\; \underbrace{\frac{60{,}000}{q}}_{\text
 At 30 bikes a month, what does one bike cost the firm? At 300?
 :::
 
-## The rent, split thinner and thinner {.clip background-color="#000000"}
+## The rent, split thinner and thinner
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w02_avgcost_poster.png"><source src="media/w02_avgcost.mp4" type="video/mp4"></video>
-
-The gold bar is the rent per bike. It shrinks; the €400 floor never moves.
+```{=html}
+<div class="qw" data-w="avgcost"></div>
+```
 
 ## Where do you take a limit? Where the domain stops.
 
@@ -424,11 +428,11 @@ More than €1,000, between €0 and €1,000, or negative? Commit to one.
 
 The honest way to ask it: take two quantities, measure the change in profit, divide by the change in quantity. Then let the two quantities come together.
 
-## Two points become one {.clip background-color="#000000"}
+## Two points become one
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w02_secant_poster.png"><source src="media/w02_secant.mp4" type="video/mp4"></video>
-
-The slope over an interval becomes the slope at a point.
+```{=html}
+<div class="qw" data-w="secant"></div>
+```
 
 ## The definition, once
 
@@ -515,20 +519,13 @@ Outside first, inside untouched, then multiply by the inside's derivative. If th
 
 Same curve, three places, three answers to the same question: **is the next bike worth making?**
 
-## The tangent walks the curve {.clip background-color="#000000"}
+## The tangent walks the curve. Then move the price.
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w02_tangent_poster.png"><source src="media/w02_tangent.mp4" type="video/mp4"></video>
+[Walk it: positive, then flat, then negative; the flat point is the top. **Bet:** if the price cut per extra bike were €3 instead of €4, would the best quantity rise or fall? Then drag it and watch where $\pi'(q) = 0$ goes.]{.qw-ask}
 
-Positive, then flat, then negative. The flat point is the top.
-
-## Move the price, watch the slope {.lab background-color="#2471a3"}
-
-[LAB · session.ipynb § C]{.kicker}
-
-1. Bet: if the price cut per extra bike were €3 instead of €4, would the best quantity rise or fall?
-2. Then slide it, and watch where `π'(q) = 0` moves to.
-
-The slider changes one number. The whole answer moves with it.
+```{=html}
+<div class="qw" data-w="tangent"></div>
+```
 
 ## Last week's formula, and this week's
 
@@ -693,6 +690,14 @@ $$\int_{100}^{150} \pi'(q)\,dq = \pi(150) - \pi(100) = €10{,}000$$
 ::: {.callout-tip title="Board sentence"}
 Differentiate to ask what one more does. Integrate to ask what all of them did.
 :::
+
+## Thinner slices, truer area
+
+[Where does the 220 come from? Cut the area under the marginal cost into slices, each as tall as its left edge, and add them. Then cut thinner.]{.qw-ask}
+
+```{=html}
+<div class="qw" data-w="riemann"></div>
+```
 
 ## D11, D12, D13 — recover the function, then integrate {.paper background-color="#eceff0"}
 

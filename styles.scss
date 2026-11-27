@@ -163,6 +163,6 @@ h2.module small {
 .nav-footer { border-top: 1px solid $ese-rule; font-size: .82rem; color: $ese-muted; }
 .nav-footer em { color: $ese-gold-dark; }
 
-/* rendered notebooks: quieter code cells */
+/* code blocks: quieter */
 div.sourceCode { border: 1px solid $ese-rule; border-radius: 0; }
 pre.sourceCode { background: #faf9f6; }

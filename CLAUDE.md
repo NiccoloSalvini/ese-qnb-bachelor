@@ -33,8 +33,6 @@ The course is meant to run for several years. The repo is one; each year is a fo
 - At the end of a year: `make freeze` tags the source as `aa-2026-27`. To start the next one,
   bump `AY` in the Makefile and `site-url` (and the "A.Y." strings) — then edit the materials in
   place. The old year stays online at its own URL, frozen.
-- The Colab links point at `main`, so an archived year opens the current notebooks; if that ever
-  matters, point them at the year's tag when freezing.
 
 ## Confidentiality — read before writing anything
 
@@ -64,11 +62,9 @@ week-NN/
   notes.md            tutor-only plan and script — NOT rendered
   slides/weekNN.tex   (week 1 only) beamer (metropolis) PDF deck, kept for printing; new weeks have no beamer deck
   slides/weekNN.pdf   (week 1 only) compiled deck (resource) — TinyTeX needs metropolis + pgfplots (tlmgr install)
-  session.ipynb       Colab notebook: projector demos (plotly sliders), then "Drills, solved in code" — every drill
-                      of drills.md solved in Python with an assert on the published answer. Optional companion for
-                      students, linked as "code ↗" on the schedule; not examined
-  build_notebook.py   regenerates session.ipynb next to itself — needs a Python with nbformat, then
-                      `jupyter nbconvert --to notebook --execute --inplace week-NN/session.ipynb`; not rendered
+  check_drills.py     every drill of drills.md solved in Python with an assert on the published answer; stops at the
+                      first mismatch. Not rendered. Run: `uv run --no-project --with sympy --with scipy --with numpy
+                      --with pandas --with plotly --with matplotlib python week-NN/check_drills.py` (weeks 1–7)
   drills.md           in-class exercises, exam format, worked solutions in a <details> block — rendered
   homework.md         drill set + memo to the Board — rendered
   diagnostic.md       (week 1) anonymous placement test — NOT rendered (would defeat its purpose)
@@ -80,9 +76,11 @@ midterm/briefing.md   how to read the brief and write the report — method only
 lectures/NN-slug.qmd  THE deck shown in class: revealjs with the ESE theme (lectures/ese.scss), clips embedded
                       as <video poster=...> from lectures/media/, figures as SVG from lectures/figs.py (matplotlib)
                       (plus lectures/figs_w04_gordon.py and figs_w05_immunisation.py for the beyond-the-syllabus blocks)
+lectures/widgets/     kit.js (pills you drag, charts you drag on, the ESE palette) and w01.js … w05.js, one file per
+                      week of widgets: the interactive charts on the slides. Listed as resources in _quarto.yml
 lectures/_metadata.yml every visual option of the revealjs decks; a lecture file sets title, subtitle, author, content
 index.qmd             schedule table = home page; assessment scheme; readings
-setup.qmd             "How to work": what to bring, homework hand-in, notebooks, exam-style writing
+setup.qmd             "How to work": what to bring, homework hand-in, the slides, exam-style writing
 styles.scss, _fonts.html, images/   copied from ese-ai (ESE brand: red #AF1F25, gold #CDBA80, Source Sans 3)
 ```
 
@@ -94,7 +92,8 @@ in and replacing the `—` cells in the week's row of `index.qmd`.
 The deck the students see is `lectures/NN-slug.qmd` (revealjs), same convention
 as `sbd_26_27/lectures/`: section slides
 `## [Block A]{.section-kicker} Title {.section-slide background-color="#AF1F25"}`;
-LAB frames `## Title {.lab background-color="#2471A3"}` with `[LAB · session.ipynb § A]{.kicker}`;
+widget slides: a plain `## Title`, an optional `[the bet …]{.qw-ask}` line, then a raw HTML block with
+`<div class="qw" data-w="name"></div>` (rules below); `{.lab}` frames survive only as styling (midterm, quiz);
 PAPER frames `## D1, D2 {.paper background-color="#eceff0"}`;
 clip frames `## Title {.clip background-color="#000000"}` with a raw `<video class="clipvideo" controls poster="media/x_poster.png">`
 (the `{{< video >}}` shortcode gives a black box with a tiny play button on a black manim clip);
@@ -136,15 +135,38 @@ a straight line, which shows no convergence at all.)
 
 Drills, homework and the mock have worked solutions, and every one was checked with sympy before
 being committed: derivatives, limits, integrals, bond prices, durations, NPV and IRR. Three of my own
-slips were caught that way. When you change a number in a drill, re-run the check — the notebooks'
-final cell does exactly this for the week's drills, on purpose.
+slips were caught that way. When you change a number in a drill, re-run the check —
+`week-NN/check_drills.py` does exactly this for the week's drills, on purpose.
+
+## Widgets: numbers you drag, on the slide
+
+Since 27 Nov 2026 the decks of weeks 1–5 have no Colab notebooks and no manim clips: what the clip
+showed and what the LAB slide asked the class to slide in Colab is now a widget on the slide, in the
+style of sbd_26_27's lecture 18 (the perceptron). Niccolò asked for "quegli js fighi che se trascino
+cambiano", and for Colab to go entirely.
+
+- `lectures/widgets/kit.js` is the shared kit: `QW.register(name, mount)`, `pill()` + `bindPills()`
+  (a dotted number you drag left/right; `{list:[…]}` for steps like 1, 2, 4, 12, 52, 365, ∞),
+  `bindButtons()` (presets as `data-set='{"F":72000}'`), `frame()` for an SVG chart (axes, curves,
+  bands, dots, clip), `dragChart()` (drag across a chart to move one x), `num`/`eur` formatting with
+  thousands commas and a real minus. Numbers in KaTeX fonts, words in Source Sans 3.
+- A deck loads the kit and its week's file in its front matter (`include-after-body: text: <script …>`).
+  A widget reads options from its `data-` attributes (the bond widget: `data-conv="0|1"`).
+- Each widget recomputes its numbers live, so it must agree with the deck and drills to the cent:
+  where the drill rounds first (D_mod = 7.72, C = 75.0) the widget rounds the same way. After a change,
+  load the deck and click every preset; the defaults and presets reproduce the deck's numbers
+  (break-even 100, roots 63.4/236.6, NPV +592/+319/+139/−23 and IRR 14.6%, compounding 1,120 → 1,127.50,
+  duration 92.28, convexity 92.66, truth 92.64).
+- Text in SVG at 16 px or more, labels placed off the lines, and check at 1280×720: the deck centres
+  whatever follows the title, so a widget plus a `.qw-ask` line must stay under ~520 px.
+- The mp4 clips of weeks 1–5 stay in `lectures/media/` and `anim/` but no deck uses them.
 
 ## Weeks 6–10 (Vincenzo's half)
 
 Same deck conventions and Niccolò's skeleton (four questions from the founder, bet → picture →
 one formula → Board sentence), manim clips in anim/src/week07_*.py (venv ~/.venvs/ese-manim; the
 Homebrew ffmpeg on this Mac is broken, render.sh makes posters with PyAV) and interactive apps in
-lectures/apps/w07_*.html. Weeks 6 and 7 have a session.ipynb like weeks 1–5. The exam allows a calculator,
+lectures/apps/w07_*.html. Weeks 6 and 7 have a check_drills.py like weeks 1–5. The exam allows a calculator,
 the standard normal table (or `NORM.S.DIST`) and paper, so the decks show formula, substitution,
 number, one-sentence business reading; no textbook page references, no exam coaching.
 lectures/figs_w07.py writes the week's SVGs; lectures/check_w07.py asserts every number in deck,

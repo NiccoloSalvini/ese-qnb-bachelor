@@ -3,6 +3,10 @@ title: "Revision of mathematics, told as business decisions"
 subtitle: "Week 1 · A.Y. 2026–2027"
 author: "Niccolò Salvini, PhD"
 institute: "Quantitative Business Methods · Bachelor · European School of Economics, Florence"
+include-after-body:
+  - text: |
+      <script src="widgets/kit.js"></script>
+      <script src="widgets/w01.js"></script>
 ---
 
 ## Who I am
@@ -186,14 +190,13 @@ $$C(q) = \underbrace{60{,}000}_{\text{intercept}} + \underbrace{400}_{\text{slop
 :::
 ::::
 
-## Move the price. Then raise the rent. {.lab background-color="#2471A3"}
+## Move the price. Then raise the rent.
 
-[LAB · session.ipynb § A]{.kicker}
+[Bet first: what price makes break-even **50 bikes**? Then the landlord asks **€72,000**: before you drag, which line moves, and where does the crossing go? Watch the slope and the intercept separately.]{.qw-ask}
 
-1. Bet: what price makes break-even 50 bikes? Then slide.
-2. The landlord raises fixed cost to €72,000. Before running: what happens to the cost line, and to the crossing?
-
-Watch the *slope* and the *intercept* separately. Only one of them moved.
+```{=html}
+<div class="qw" data-w="breakeven"></div>
+```
 
 ## A cost shock is a parallel shift — remember this for the midterm
 
@@ -286,9 +289,11 @@ Revenue is **price × quantity**: a rectangle whose sides pull in opposite direc
 Does selling more *always* bring more revenue? Yes / no, and roughly where it stops.
 :::
 
-## The revenue rectangle sweeps out a parabola {.clip background-color="#000000"}
+## The revenue rectangle sweeps out a parabola
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w01_parabola_poster.png"><source src="media/w01_parabola.mp4" type="video/mp4"></video>
+```{=html}
+<div class="qw" data-w="rectangle"></div>
+```
 
 ## Revenue, cost, profit
 
@@ -337,12 +342,13 @@ $$63.4 < q < 236.6$$
 :::
 ::::
 
-## Push the fixed cost up. Where do the two break-evens merge? {.lab background-color="#2471A3"}
+## Push the rent up. Where do the two break-evens merge?
 
-[LAB · session.ipynb § B]{.kicker}
+[Bet first: at what rent do the two roots become one? (Hint: the profit at the top is €30,000 now.) Then push further: what does "no roots" mean for the founder?]{.qw-ask}
 
-1. Bet on the fixed cost at which the roots become one. (Hint: what is the profit at the vertex now?)
-2. Then push further. What does "no roots" look like, and what does it mean for the founder?
+```{=html}
+<div class="qw" data-w="window"></div>
+```
 
 ## The top of the hill, for now
 
@@ -415,9 +421,11 @@ When does revenue reach €2.4M? Write a number of years.
 ::::
 :::
 
-## Linear versus exponential growth {.clip background-color="#000000"}
+## Linear versus exponential growth
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w01_growth_poster.png"><source src="media/w01_growth.mp4" type="video/mp4"></video>
+```{=html}
+<div class="qw" data-w="growth"></div>
+```
 
 ## The unknown is in the exponent
 

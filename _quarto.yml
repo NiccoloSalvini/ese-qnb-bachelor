@@ -11,7 +11,6 @@ project:
     - "reading-week/mock_exam.md"
     - "midterm/briefing.md"
     - "midterm/oral.md"
-    - "week-*/session.ipynb"
     - "lectures/*.qmd"
   resources:
     - "lectures/media/*.mp4"
@@ -19,6 +18,7 @@ project:
     - "week-*/slides/*.pdf"
     - "lectures/img/*.svg"
     - "lectures/apps/*.html"
+    - "lectures/widgets/*.js"
     - "anim/out/*.mp4"
     - "week-*/data/**"
 

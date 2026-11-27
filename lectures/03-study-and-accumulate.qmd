@@ -3,6 +3,10 @@ title: "Studying a function, and optimising it"
 subtitle: "Week 3 · A.Y. 2026–2027"
 author: "Niccolò Salvini, PhD"
 institute: "Quantitative Business Methods · Bachelor · European School of Economics, Florence"
+include-after-body:
+  - text: |
+      <script src="widgets/kit.js"></script>
+      <script src="widgets/w03.js"></script>
 ---
 
 ## Homework 2, at the board {.paper background-color="#eceff0"}
@@ -206,6 +210,14 @@ Three lines, and the marker can tick step 6:
 :::
 ::::
 
+## Walk the cubic
+
+[The same $f(q) = q^{3} - 12q^{2} + 36q$, with $f'$ and $f''$ underneath. Drag along it and read the two signs: one says up or down, the other says dome or bowl.]{.qw-ask}
+
+```{=html}
+<div class="qw" data-w="study"></div>
+```
+
 ## Step 6 in the words of a report
 
 For the log-revenue firm of block B, $R(q) = 30\ln(q+1)$, $C(q) = 0.4q^{2} + 3q + 25$:
@@ -260,6 +272,14 @@ There `AC = 9.32` and `C'(7.91) = 9.32`. **Equal.**
 
 While the next unit costs less than the average, it pulls the average down. When it costs more, it pushes it up. The average stops falling exactly when the two meet.
 
+## Drag the next unit
+
+[Is the next unit cheaper than the average so far, or dearer? Watch what it does to the average. Then raise the fixed cost: the minimum moves, and the crossing moves with it.]{.qw-ask}
+
+```{=html}
+<div class="qw" data-w="acmc"></div>
+```
+
 ## The rule that runs every firm
 
 $$\pi'(q) = 0 \quad\Longleftrightarrow\quad R'(q) = C'(q)$$
@@ -272,14 +292,13 @@ For `R(q) = 30 ln(q+1)` and `C(q) = 0.4q² + 3q + 25`:
 
 $$\frac{30}{q+1} = 0.8q + 3 \;\Rightarrow\; 4q^{2} + 19q - 135 = 0 \;\Rightarrow\; q \approx 3.90$$
 
-## Push the log revenue {.lab background-color="#2471a3"}
+## Push the log revenue
 
-[LAB · session.ipynb § B]{.kicker}
+[**Bet 1:** raise the coefficient on the log revenue from 30 to 40. Does the optimum move a lot, or a little? **Bet 2:** raise the fixed cost from 25 to 60. Does it move at all? Watch what changes and what does not.]{.qw-ask}
 
-1. Bet: raise the coefficient on the log revenue from 30 to 40. Does the optimum move a lot, or a little?
-2. Then raise the fixed cost from 25 to 60. Does the optimum move at all?
-
-The second one has a lesson in it. Watch what changes and what does not.
+```{=html}
+<div class="qw" data-w="mrmc"></div>
+```
 
 ## D4, D5 — optimise, and read the condition {.paper background-color="#eceff0"}
 

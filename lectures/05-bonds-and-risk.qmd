@@ -3,6 +3,10 @@ title: "What a rate rise costs you"
 subtitle: "Week 5 · A.Y. 2026–2027"
 author: "Niccolò Salvini, PhD"
 institute: "Quantitative Business Methods · Bachelor · European School of Economics, Florence"
+include-after-body:
+  - text: |
+      <script src="widgets/kit.js"></script>
+      <script src="widgets/w05.js"></script>
 ---
 
 ## Homework 4, at the board {.paper background-color="#eceff0"}
@@ -152,11 +156,11 @@ The bond pays 4% on its face; the market wants 6%. The only way to deliver 6% is
 
 Price against yield is a **curve**, not a line. Duration is the straight line that touches it where you are standing now.
 
-## Duration is a derivative {.clip background-color="#000000"}
+## Duration is a derivative
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w05_duration_poster.png"><source src="media/w05_duration.mp4" type="video/mp4"></video>
-
-`dP/dy = −772`, and written as a percentage, `D_mod = 7.72`.
+```{=html}
+<div class="qw" data-w="bond" data-conv="0"></div>
+```
 
 ## Two durations, and the difference matters
 
@@ -231,11 +235,13 @@ The straight-line estimate is wrong. Is it wrong in the holder's favour, or agai
 
 The curve lies **above** the tangent on both sides. So duration alone **overstates the loss** when yields rise, and **understates the gain** when they fall.
 
-## Watch the gap open {.clip background-color="#000000"}
+## Watch the gap open
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w05_convexity_poster.png"><source src="media/w05_convexity.mp4" type="video/mp4"></video>
+[Drag the move. Small move, small gap; large move, large gap, and always the same way.]{.qw-ask}
 
-Small move, small gap. Large move, large gap — and always the same way.
+```{=html}
+<div class="qw" data-w="bond" data-conv="1"></div>
+```
 
 ## The second term
 

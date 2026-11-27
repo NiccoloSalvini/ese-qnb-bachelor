@@ -3,6 +3,10 @@ title: "Money has a date on it"
 subtitle: "Week 4 · A.Y. 2026–2027"
 author: "Niccolò Salvini, PhD"
 institute: "Quantitative Business Methods · Bachelor · European School of Economics, Florence"
+include-after-body:
+  - text: |
+      <script src="widgets/kit.js"></script>
+      <script src="widgets/w04.js"></script>
 ---
 
 ## Homework 3, at the board {.paper background-color="#eceff0"}
@@ -125,11 +129,11 @@ The `t` is now an **exponent**, because each year multiplies by `1.06` again. `8
 
 ## Three years is €88. Ten is not.
 
-![](img/w04_two_ways.svg){fig-align="center" width="78%"}
+[The gold is what compounding adds: €88 after three years, **€1,527 after ten**, the same 6% throughout. Nobody in finance means "simple" when they say interest; it is in the syllabus so that you can name the gap.]{.qw-ask}
 
-The gold gap is what compounding adds. It is €88 after three years and **€1,527 after ten** — and it is the same 6% throughout.
-
-[Nobody in finance means "simple" when they say interest. It is in the syllabus so that you can name what compounding adds, and so that you recognise the gap when someone quotes you the wrong one.]{.muted}
+```{=html}
+<div class="qw" data-w="compound"></div>
+```
 
 ## A rate that moves by one point
 
@@ -159,11 +163,11 @@ $$A = P\left(1 + \frac{i}{m}\right)^{mt}$$
 Compound 12% a year every single day instead of once. How much more than €1,120 does €1,000 become?
 :::
 
-## The ceiling, and where *e* comes from {.clip background-color="#000000"}
+## The ceiling, and where *e* comes from
 
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w04_compounding_poster.png"><source src="media/w04_compounding.mp4" type="video/mp4"></video>
-
-1,120 · 1,123.60 · 1,125.51 · 1,126.83 · 1,127.34 → **1,127.50**.
+```{=html}
+<div class="qw" data-w="ceiling"></div>
+```
 
 ## Continuous compounding
 
@@ -529,12 +533,6 @@ The dearer the money, the more each future euro shrinks, the lower the NPV.
 :::
 ::::
 
-## Move the rate, watch the sign {.clip background-color="#000000"}
-
-<video class="clipvideo" width="1000" height="562" controls muted loop playsinline data-autoplay preload="auto" poster="media/w04_npv_poster.png"><source src="media/w04_npv.mp4" type="video/mp4"></video>
-
-Somewhere between 12% and 15% the NPV crosses zero.
-
 ## The crossing has a name: IRR
 
 The **internal rate of return** is the rate at which NPV is exactly zero. For the line, **14.6%**.
@@ -547,13 +545,13 @@ The **internal rate of return** is the rate at which NPV is exactly zero. For th
 
 **What it does not.** It is not a decision rule on its own: between two projects the higher IRR can be the one that makes less money. Decide on NPV; quote IRR as the safety margin.
 
-## Push the cost of capital {.lab background-color="#2471a3"}
+## Move the rate, watch the sign
 
-[LAB · session.ipynb § D]{.kicker}
+[Somewhere between 12% and 15% the NPV crosses zero. **Then:** delay the first €700k by a year. Before you press it: does the IRR rise or fall, and why?]{.qw-ask}
 
-1. Bet: at what rate does this project stop being worth doing?
-2. Then slide, and read the crossing.
-3. Now delay the first €700k by a year. What happens to the IRR, and why?
+```{=html}
+<div class="qw" data-w="npv"></div>
+```
 
 ## Last question: why 9%?
 
