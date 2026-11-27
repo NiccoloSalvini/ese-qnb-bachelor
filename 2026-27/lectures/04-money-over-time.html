@@ -369,9 +369,8 @@ Niccolò Salvini, PhD
 </section>
 <section id="three-years-is-88.-ten-is-not." class="slide level2">
 <h2>Three years is €88. Ten is not.</h2>
-
-<img data-src="img/w04_two_ways.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"><p>The gold gap is what compounding adds. It is €88 after three years and <strong>€1,527 after ten</strong> — and it is the same 6% throughout.</p>
-<p><span class="muted">Nobody in finance means “simple” when they say interest. It is in the syllabus so that you can name what compounding adds, and so that you recognise the gap when someone quotes you the wrong one.</span></p>
+<p><span class="qw-ask">The gold is what compounding adds: €88 after three years, <strong>€1,527 after ten</strong>, the same 6% throughout. Nobody in finance means “simple” when they say interest; it is in the syllabus so that you can name the gap.</span></p>
+<div class="qw" data-w="compound"></div>
 </section>
 <section id="a-rate-that-moves-by-one-point" class="slide level2">
 <h2>A rate that moves by one point</h2>
@@ -441,12 +440,9 @@ Niccolò Salvini, PhD
 </div>
 </div>
 </section>
-<section id="the-ceiling-and-where-e-comes-from" class="slide level2 clip" data-background-color="#000000">
+<section id="the-ceiling-and-where-e-comes-from" class="slide level2">
 <h2>The ceiling, and where <em>e</em> comes from</h2>
-<video class="clipvideo" width="1000" height="562" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="auto" poster="media/w04_compounding_poster.png">
-<source src="media/w04_compounding.mp4" type="video/mp4">
-</video>
-<p>1,120 · 1,123.60 · 1,125.51 · 1,126.83 · 1,127.34 → <strong>1,127.50</strong>.</p>
+<div class="qw" data-w="ceiling"></div>
 </section>
 <section id="continuous-compounding" class="slide level2">
 <h2>Continuous compounding</h2>
@@ -1039,13 +1035,6 @@ Niccolò Salvini, PhD
 <p><img data-src="img/w04_npv_curve.svg" style="width:100.0%"></p>
 </div></div>
 </section>
-<section id="move-the-rate-watch-the-sign" class="slide level2 clip" data-background-color="#000000">
-<h2>Move the rate, watch the sign</h2>
-<video class="clipvideo" width="1000" height="562" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="auto" poster="media/w04_npv_poster.png">
-<source src="media/w04_npv.mp4" type="video/mp4">
-</video>
-<p>Somewhere between 12% and 15% the NPV crosses zero.</p>
-</section>
 <section id="the-crossing-has-a-name-irr" class="slide level2">
 <h2>The crossing has a name: IRR</h2>
 <p>The <strong>internal rate of return</strong> is the rate at which NPV is exactly zero. For the line, <strong>14.6%</strong>.</p>
@@ -1056,14 +1045,10 @@ Niccolò Salvini, PhD
 <p><strong>What it does not.</strong> It is not a decision rule on its own: between two projects the higher IRR can be the one that makes less money. Decide on NPV; quote IRR as the safety margin.</p>
 </div>
 </section>
-<section id="push-the-cost-of-capital" class="slide level2 lab" data-background-color="#2471a3">
-<h2>Push the cost of capital</h2>
-<p><span class="kicker">LAB · session.ipynb § D</span></p>
-<ol type="1">
-<li>Bet: at what rate does this project stop being worth doing?</li>
-<li>Then slide, and read the crossing.</li>
-<li>Now delay the first €700k by a year. What happens to the IRR, and why?</li>
-</ol>
+<section id="move-the-rate-watch-the-sign" class="slide level2">
+<h2>Move the rate, watch the sign</h2>
+<p><span class="qw-ask">Somewhere between 12% and 15% the NPV crosses zero. <strong>Then:</strong> delay the first €700k by a year. Before you press it: does the IRR rise or fall, and why?</span></p>
+<div class="qw" data-w="npv"></div>
 </section>
 <section id="last-question-why-9" class="slide level2">
 <h2>Last question: why 9%?</h2>
@@ -1548,6 +1533,8 @@ Niccolò Salvini, PhD
         }
       });
       </script>
+    <script src="widgets/kit.js"></script>
+    <script src="widgets/w04.js"></script>
     
 
 </body></html>

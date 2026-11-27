@@ -652,12 +652,9 @@ Niccolò Salvini, PhD
 </div>
 </div>
 </section>
-<section id="the-rent-split-thinner-and-thinner" class="slide level2 clip" data-background-color="#000000">
+<section id="the-rent-split-thinner-and-thinner" class="slide level2">
 <h2>The rent, split thinner and thinner</h2>
-<video class="clipvideo" width="1000" height="562" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="auto" poster="media/w02_avgcost_poster.png">
-<source src="media/w02_avgcost.mp4" type="video/mp4">
-</video>
-<p>The gold bar is the rent per bike. It shrinks; the €400 floor never moves.</p>
+<div class="qw" data-w="avgcost"></div>
 </section>
 <section id="where-do-you-take-a-limit-where-the-domain-stops." class="slide level2">
 <h2>Where do you take a limit? Where the domain stops.</h2>
@@ -838,12 +835,9 @@ Niccolò Salvini, PhD
 </div>
 <p>The honest way to ask it: take two quantities, measure the change in profit, divide by the change in quantity. Then let the two quantities come together.</p>
 </section>
-<section id="two-points-become-one" class="slide level2 clip" data-background-color="#000000">
+<section id="two-points-become-one" class="slide level2">
 <h2>Two points become one</h2>
-<video class="clipvideo" width="1000" height="562" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="auto" poster="media/w02_secant_poster.png">
-<source src="media/w02_secant.mp4" type="video/mp4">
-</video>
-<p>The slope over an interval becomes the slope at a point.</p>
+<div class="qw" data-w="secant"></div>
 </section>
 <section id="the-definition-once" class="slide level2">
 <h2>The definition, once</h2>
@@ -994,21 +988,10 @@ Niccolò Salvini, PhD
 
 <img data-src="img/w02_three_tangents.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"><p>Same curve, three places, three answers to the same question: <strong>is the next bike worth making?</strong></p>
 </section>
-<section id="the-tangent-walks-the-curve" class="slide level2 clip" data-background-color="#000000">
-<h2>The tangent walks the curve</h2>
-<video class="clipvideo" width="1000" height="562" controls="" muted="" loop="" playsinline="" data-autoplay="" preload="auto" poster="media/w02_tangent_poster.png">
-<source src="media/w02_tangent.mp4" type="video/mp4">
-</video>
-<p>Positive, then flat, then negative. The flat point is the top.</p>
-</section>
-<section id="move-the-price-watch-the-slope" class="slide level2 lab" data-background-color="#2471a3">
-<h2>Move the price, watch the slope</h2>
-<p><span class="kicker">LAB · session.ipynb § C</span></p>
-<ol type="1">
-<li>Bet: if the price cut per extra bike were €3 instead of €4, would the best quantity rise or fall?</li>
-<li>Then slide it, and watch where <code>π'(q) = 0</code> moves to.</li>
-</ol>
-<p>The slider changes one number. The whole answer moves with it.</p>
+<section id="the-tangent-walks-the-curve.-then-move-the-price." class="slide level2">
+<h2>The tangent walks the curve. Then move the price.</h2>
+<p><span class="qw-ask">Walk it: positive, then flat, then negative; the flat point is the top. <strong>Bet:</strong> if the price cut per extra bike were €3 instead of €4, would the best quantity rise or fall? Then drag it and watch where <span class="math inline">\pi'(q) = 0</span> goes.</span></p>
+<div class="qw" data-w="tangent"></div>
 </section>
 <section id="last-weeks-formula-and-this-weeks" class="slide level2">
 <h2>Last week’s formula, and this week’s</h2>
@@ -1249,6 +1232,11 @@ Niccolò Salvini, PhD
 </div>
 </div>
 </div>
+</section>
+<section id="thinner-slices-truer-area" class="slide level2">
+<h2>Thinner slices, truer area</h2>
+<p><span class="qw-ask">Where does the 220 come from? Cut the area under the marginal cost into slices, each as tall as its left edge, and add them. Then cut thinner.</span></p>
+<div class="qw" data-w="riemann"></div>
 </section>
 <section id="d11-d12-d13-recover-the-function-then-integrate" class="slide level2 paper" data-background-color="#eceff0">
 <h2>D11, D12, D13 — recover the function, then integrate</h2>
@@ -1637,6 +1625,8 @@ Niccolò Salvini, PhD
         }
       });
       </script>
+    <script src="widgets/kit.js"></script>
+    <script src="widgets/w02.js"></script>
     
 
 </body></html>
